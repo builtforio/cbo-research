@@ -24,7 +24,6 @@ Gives Claude 8 specialized tools for business concept research, analysis, and st
 ### Step 1 — Run setup
 
 ```bash
-cd cbo-mcp
 chmod +x setup.sh
 ./setup.sh
 ```
@@ -34,16 +33,16 @@ The setup script will:
 - Install the `mcp` dependency
 - Print the exact config to add to Claude
 
-### Step 2 — Add to Claude Code
+### Step 2 — Add to Claude Code (plugin mode, recommended)
 
 ```bash
-claude mcp add cbo-research /path/to/cbo-mcp/.venv/bin/python /path/to/cbo-mcp/server.py
+claude --plugin-dir /path/to/cbo-research
 ```
 
-Or use the `--scope` flag to make it available globally across all projects:
+Or add the MCP server directly:
 
 ```bash
-claude mcp add --scope user cbo-research /path/to/cbo-mcp/.venv/bin/python /path/to/cbo-mcp/server.py
+claude mcp add cbo-research /path/to/cbo-research/.venv/bin/python /path/to/cbo-research/server.py
 ```
 
 ### Step 3 — Add to Claude Desktop (optional)
@@ -54,8 +53,8 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
 {
   "mcpServers": {
     "cbo-research": {
-      "command": "/path/to/cbo-mcp/.venv/bin/python",
-      "args": ["/path/to/cbo-mcp/server.py"]
+      "command": "/path/to/cbo-research/.venv/bin/python",
+      "args": ["/path/to/cbo-research/server.py"]
     }
   }
 }
@@ -113,12 +112,11 @@ Compare Stayfront vs Collector's Vault vs [new concept] side by side.
 
 All outputs save to:
 ```
-cbo-mcp/
-└── output/
-    ├── briefs/          ← JSON research briefs (timestamped)
-    │   └── 20260328-143022-collectors-vault.json
-    └── reports/         ← Full .md reports (timestamped)
-        └── 20260328-143155-collectors-vault.md
+output/
+├── briefs/          ← JSON research briefs (timestamped)
+│   └── 20260328-143022-collectors-vault.json
+└── reports/         ← Full .md reports (timestamped)
+    └── 20260328-143155-collectors-vault.md
 ```
 
 Briefs are reusable — run `list_research_outputs` before re-researching a concept.
@@ -126,7 +124,13 @@ Briefs are reusable — run `list_research_outputs` before re-researching a conc
 ## File Structure
 
 ```
-cbo-mcp/
+cbo-research/
+├── .claude-plugin/
+│   └── plugin.json        ← Plugin manifest
+├── .mcp.json              ← MCP server declaration
+├── skills/
+│   └── market-research-cbo/
+│       └── SKILL.md       ← Skill definition + trigger rules
 ├── server.py              ← MCP server (entry point)
 ├── requirements.txt       ← Python dependencies (just mcp)
 ├── setup.sh               ← One-time setup script
@@ -148,16 +152,6 @@ cbo-mcp/
 - Edit `prompts/voice_of_reason.md` to adjust the skeptic questions
 - Add tools to `server.py` by following the existing pattern
 
-## Relationship to the CBO Skill
+## Plugin Components
 
-The `.skill` file (for Claude Desktop chat) and this MCP plugin share the same analytical framework but serve different modes:
-
-| | CBO Skill (.skill) | CBO Plugin (MCP) |
-|---|---|---|
-| **Surface** | Claude Desktop chat | Claude Code + Claude Desktop |
-| **Mode** | Conversational | Agentic / autonomous |
-| **Output** | Inline in chat | Files saved to disk |
-| **Research** | Sequential (8–12 searches) | Deep, structured, reusable |
-| **Best for** | Quick conversational analysis | Full research pipeline, file output |
-
-Use both. The skill for conversation, the plugin for serious analysis.
+This plugin provides both an **MCP server** (8 tools) and a **skill** (`/market-research-cbo`) that triggers automatically when business analysis is discussed. The skill routes to the MCP tools — they work together as a single plugin.
