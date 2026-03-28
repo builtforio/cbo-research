@@ -1,0 +1,6 @@
+plugin/.venv/
+plugin/output/briefs/
+plugin/output/reports/
+__pycache__/
+*.pyc
+.DS_Store
