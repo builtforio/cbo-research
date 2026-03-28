@@ -62,27 +62,18 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 echo "  Setup complete!"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
-echo "Next step: add this to your Claude config."
+echo "Next step: install the plugin or add the MCP server to your Claude config."
+echo ""
+echo "For Claude Code as a plugin (recommended):"
+echo "  claude --plugin-dir $SCRIPT_DIR"
+echo ""
+echo "For Claude Code MCP server only:"
+echo "  claude mcp add cbo-research $SERVER_PATH $SCRIPT_PATH"
 echo ""
 echo "For Claude Desktop, edit:"
 echo "  ~/Library/Application Support/Claude/claude_desktop_config.json"
-echo ""
-echo "For Claude Code, run from this directory:"
-echo "  claude mcp add cbo-research $SERVER_PATH $SCRIPT_PATH"
-echo ""
-echo "Or manually add this JSON block to your config:"
+echo "and add this JSON block:"
 echo ""
 echo "$CONFIG_SNIPPET"
 echo ""
 echo "After adding, restart Claude Desktop or start a new Claude Code session."
-echo ""
-
-# ── 6. Offer to add to Claude Code automatically ─────────────────────────────
-if command -v claude &>/dev/null; then
-    echo "Claude CLI detected. Add to Claude Code automatically? (y/n)"
-    read -r response
-    if [[ "$response" =~ ^[Yy]$ ]]; then
-        claude mcp add cbo-research "$SERVER_PATH" "$SCRIPT_PATH"
-        echo "✓ Added to Claude Code. Start a new session to use it."
-    fi
-fi

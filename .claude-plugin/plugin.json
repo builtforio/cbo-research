@@ -1,0 +1,9 @@
+{
+  "name": "cbo-research",
+  "version": "2.0.0",
+  "description": "Deep market research and business analysis plugin — CBO persona with 8 specialized tools for concept analysis, competitive intelligence, and strategic planning",
+  "author": {
+    "name": "Matt"
+  },
+  "keywords": ["business", "market-research", "strategy", "analysis", "competitive-intelligence"]
+}
